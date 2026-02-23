@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bvivj1wfxxo5x"]
+
+[ext_resource type="Texture2D" uid="uid://dyqrsgg7lgirg" path="res://Platform Tiles 2/grass_64x64.png" id="1_mi635"]
+[ext_resource type="Script" uid="uid://d3irvnco5ma1p" path="res://platform.gd" id="1_s8bxr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s8bxr"]
+size = Vector2(64, 64)
+
+[node name="Platform" type="StaticBody2D" unique_id=293586589]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_s8bxr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1894377923]
+texture = ExtResource("1_mi635")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=653600963]
+shape = SubResource("RectangleShape2D_s8bxr")

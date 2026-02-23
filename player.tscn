@@ -35,7 +35,7 @@ animations = [{
 radius = 27.0
 height = 68.0
 
-[node name="Player" type="Area2D" unique_id=1570442053]
+[node name="Player" type="CharacterBody2D" unique_id=884507470]
 collision_mask = 3
 script = ExtResource("1_sweqy")
 metadata/_edit_group_ = true
@@ -47,5 +47,3 @@ animation = &"up"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=283006994]
 shape = SubResource("CapsuleShape2D_b26j0")
-
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]

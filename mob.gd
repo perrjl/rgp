@@ -1,4 +1,5 @@
 extends RigidBody2D
+class_name Mob # Make mob referencable as a type
 
 func _ready():
 	var mob_types = Array($AnimatedSprite2D.sprite_frames.get_animation_names())

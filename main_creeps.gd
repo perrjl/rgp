@@ -4,6 +4,8 @@ extends Node
 var score
 
 
+
+
 func game_over():
 	$ScoreTimer.stop()
 	$MobTimer.stop()

@@ -15,13 +15,13 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="godot"
-run/main_scene="uid://bxydsb3ub7npf"
+run/main_scene="uid://fryu3xfvrhng"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
 
 [display]
 
-window/size/viewport_width=480
+window/size/viewport_width=1280
 window/size/viewport_height=720
 
 [input]
