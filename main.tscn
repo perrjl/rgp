@@ -1,10 +1,10 @@
-[gd_scene format=4 uid="uid://bxydsb3ub7npf"]
+[gd_scene format=4 uid="uid://b0lyhqexjbkkt"]
 
-[ext_resource type="Script" uid="uid://cdpd1gntj42h2" path="res://main.gd" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://h87cmofplg3w" path="res://mob.tscn" id="2_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://oj0oouh4mwtt" path="res://player.tscn" id="3_h2yge"]
-[ext_resource type="PackedScene" uid="uid://c60l1rc06lusi" path="res://hud.tscn" id="4_1bvp3"]
-[ext_resource type="AudioStream" uid="uid://du53ouy8v5eut" path="res://dodge_the_creeps_2d_assets/art/gameover.wav" id="5_lquwl"]
+[ext_resource type="Script" path="res://main.gd" id="1_lquwl"]
+[ext_resource type="PackedScene" uid="uid://h87cmofplg3w" path="res://mob.tscn" id="2_7mycd"]
+[ext_resource type="PackedScene" uid="uid://oj0oouh4mwtt" path="res://player.tscn" id="3_272bh"]
+[ext_resource type="PackedScene" uid="uid://c60l1rc06lusi" path="res://hud.tscn" id="4_5vw27"]
+[ext_resource type="AudioStream" uid="uid://du53ouy8v5eut" path="res://dodge_the_creeps_2d_assets/art/gameover.wav" id="5_kek77"]
 
 [sub_resource type="Curve2D" id="Curve2D_0xm2m"]
 _data = {
@@ -29,9 +29,9 @@ tags = {
 }
 loop = true
 
-[node name="Main" type="Node" unique_id=415905773]
-script = ExtResource("1_ig7tw")
-mob_scene = ExtResource("2_0xm2m")
+[node name="MainCreeps" type="Node" unique_id=415905773]
+script = ExtResource("1_lquwl")
+mob_scene = ExtResource("2_7mycd")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1200225209]
 anchors_preset = 15
@@ -41,7 +41,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.19215687, 0.54901963, 0.7294118, 0.5764706)
 
-[node name="Player" parent="." unique_id=443119009 instance=ExtResource("3_h2yge")]
+[node name="Player" parent="." unique_id=443119009 instance=ExtResource("3_272bh")]
 collision_mask = 1
 
 [node name="MobTimer" type="Timer" parent="." unique_id=1394884704]
@@ -61,13 +61,13 @@ curve = SubResource("Curve2D_0xm2m")
 
 [node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath" unique_id=1216216442]
 
-[node name="HUD" parent="." unique_id=1338777721 instance=ExtResource("4_1bvp3")]
+[node name="HUD" parent="." unique_id=1338777721 instance=ExtResource("4_5vw27")]
 
 [node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=891080470]
 stream = SubResource("AudioStreamOggVorbis_7mycd")
 
 [node name="DeathSound" type="AudioStreamPlayer2D" parent="." unique_id=1819318210]
-stream = ExtResource("5_lquwl")
+stream = ExtResource("5_kek77")
 
 [connection signal="hit" from="Player" to="." method="game_over"]
 [connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
