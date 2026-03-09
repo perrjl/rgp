@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://fryu3xfvrhng"]
+
+[ext_resource type="Script" uid="uid://bv00xagnpu3gp" path="res://level_platform.gd" id="1_dgydm"]
+[ext_resource type="PackedScene" uid="uid://oj0oouh4mwtt" path="res://player.tscn" id="2_0qjrg"]
+[ext_resource type="PackedScene" uid="uid://bvivj1wfxxo5x" path="res://platform_block.tscn" id="3_re2h4"]
+
+[node name="LevelPlatform" type="Node" unique_id=1150963484 node_paths=PackedStringArray("player_nodes")]
+script = ExtResource("1_dgydm")
+player_nodes = [NodePath("Player"), NodePath("Player2"), NodePath("Player3"), NodePath("Player4")]
+
+[node name="Player" parent="." unique_id=884507470 instance=ExtResource("2_0qjrg")]
+position = Vector2(96, 384)
+
+[node name="Player2" parent="." unique_id=1986593876 instance=ExtResource("2_0qjrg")]
+position = Vector2(345, 368)
+
+[node name="Player3" parent="." unique_id=894379391 instance=ExtResource("2_0qjrg")]
+position = Vector2(544, 326)
+
+[node name="Player4" parent="." unique_id=1909788811 instance=ExtResource("2_0qjrg")]
+position = Vector2(768, 360)
+
+[node name="Platform" parent="." unique_id=1418365139 instance=ExtResource("3_re2h4")]
+position = Vector2(96, 480)
+
+[node name="Platform2" parent="." unique_id=1864928554 instance=ExtResource("3_re2h4")]
+position = Vector2(345, 448)
+
+[node name="Platform3" parent="." unique_id=413107536 instance=ExtResource("3_re2h4")]
+position = Vector2(544, 416)
+
+[node name="Platform4" parent="." unique_id=780856848 instance=ExtResource("3_re2h4")]
+position = Vector2(640, 552)
+rotation = 0.8290314
+scale = Vector2(1.035, 1.035)
+
+[node name="Platform5" parent="." unique_id=293586589 instance=ExtResource("3_re2h4")]
+position = Vector2(104, 80)
+
+[node name="Platform6" parent="." unique_id=228723012 instance=ExtResource("3_re2h4")]
+position = Vector2(304, 48)
+rotation = 3.1415927
+
+[node name="Platform7" parent="." unique_id=1925295154 instance=ExtResource("3_re2h4")]
+position = Vector2(768, 456)
+
+[connection signal="update_position" from="Player" to="." method="_on_player_update_position"]
+[connection signal="update_position" from="Player2" to="." method="_on_player_update_position"]
+[connection signal="update_position" from="Player3" to="." method="_on_player_update_position"]
+[connection signal="update_position" from="Player4" to="." method="_on_player_update_position"]

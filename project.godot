@@ -15,9 +15,15 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="godot"
-run/main_scene="uid://fryu3xfvrhng"
+run/main_scene="uid://basyo0xq4cdpj"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Global="*uid://di4x60f5gjwqr"
+Scenes="*uid://b7uild0l2cpat"
+GameState="*uid://cayv7st3a7dph"
 
 [display]
 

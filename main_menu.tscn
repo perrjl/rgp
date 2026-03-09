@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://basyo0xq4cdpj"]
+
+[ext_resource type="Script" uid="uid://b0nyb7wi307hx" path="res://main_menu.gd" id="1_06t4h"]
+
+[node name="MainMenu" type="Node" unique_id=264889563 node_paths=PackedStringArray("join_button", "host_button", "start_button", "total_players_label", "waiting_label")]
+script = ExtResource("1_06t4h")
+join_button = NodePath("JoinButton")
+host_button = NodePath("HostButton")
+start_button = NodePath("StartButton")
+total_players_label = NodePath("TotalPlayers")
+waiting_label = NodePath("Waiting")
+
+[node name="JoinButton" type="Button" parent="." unique_id=2144957679]
+offset_left = 192.0
+offset_top = 256.0
+offset_right = 448.0
+offset_bottom = 384.0
+text = "Join Existing Game"
+icon_alignment = 1
+
+[node name="HostButton" type="Button" parent="." unique_id=2005576602]
+offset_left = 832.0
+offset_top = 256.0
+offset_right = 1088.0
+offset_bottom = 384.0
+text = "Host Server"
+icon_alignment = 1
+
+[node name="StartButton" type="Button" parent="." unique_id=830176595]
+offset_left = 512.0
+offset_top = 320.0
+offset_right = 768.0
+offset_bottom = 448.0
+text = "Start Game"
+icon_alignment = 1
+
+[node name="TotalPlayers" type="Label" parent="." unique_id=1399912819]
+offset_left = 576.0
+offset_top = 192.0
+offset_right = 704.0
+offset_bottom = 240.0
+text = "0/4 Players"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Waiting" type="Label" parent="." unique_id=1181027570]
+offset_left = 512.0
+offset_top = 256.0
+offset_right = 768.0
+offset_bottom = 304.0
+text = "Waiting For Server to Start"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="JoinButton" to="." method="_on_join_button_pressed"]
+[connection signal="pressed" from="HostButton" to="." method="_on_host_button_pressed"]
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]

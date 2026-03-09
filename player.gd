@@ -1,5 +1,6 @@
 extends CharacterBody2D
 signal hit
+signal update_position(pos: Vector2, vel: Vector2)
 
 enum PlayerState {ON_GROUND, IN_AIR}
 
@@ -16,6 +17,9 @@ func _ready():
 	#hide()
 
 func _process(delta: float):
+	if !is_multiplayer_authority():
+		return
+	
 	if state == PlayerState.ON_GROUND:
 		var added_velocity = Vector2.ZERO
 		var input: bool = false
@@ -48,14 +52,16 @@ func _process(delta: float):
 	
 	var collision_info: KinematicCollision2D = move_and_collide(velocity * delta)
 	if collision_info:
+		#print_debug(collision_info.get_normal())
 		if collision_info.get_normal().normalized() == Vector2.UP:
 			state = PlayerState.ON_GROUND
 			velocity.y = 0
 		else:
 			velocity = velocity.bounce(collision_info.get_normal())
 	else:
-		velocity.y -= Global.gravity * base_speed * delta;
-	print_debug(velocity, state)
+		velocity.y -= Global.GRAVITY * base_speed * delta;
+	#print_debug(velocity, state)
+	update_position.emit(position, velocity)
 	
 	if velocity.length() > 0:
 		$AnimatedSprite2D.play()
