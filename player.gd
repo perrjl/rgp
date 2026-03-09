@@ -17,51 +17,51 @@ func _ready():
 	#hide()
 
 func _process(delta: float):
-	if !is_multiplayer_authority():
-		return
-	
-	if state == PlayerState.ON_GROUND:
-		var added_velocity = Vector2.ZERO
-		var input: bool = false
-		velocity.x /= 2
-		
-		if Input.is_action_pressed("move_right"):
-			added_velocity.x += ground_speed_cef
-		if Input.is_action_pressed("move_left"):
-			added_velocity.x -= ground_speed_cef
-		added_velocity.x *= base_speed
-		
-		velocity += added_velocity
-		if added_velocity == Vector2.ZERO:
+	if is_multiplayer_authority():
+		if state == PlayerState.ON_GROUND:
+			var added_velocity = Vector2.ZERO
+			var input: bool = false
 			velocity.x /= 2
-			if abs(velocity.x) < 0.1:
-				velocity.x = 0
+			
+			if Input.is_action_pressed("move_right"):
+				added_velocity.x += ground_speed_cef
+			if Input.is_action_pressed("move_left"):
+				added_velocity.x -= ground_speed_cef
+			added_velocity.x *= base_speed
+			
+			velocity += added_velocity
+			if added_velocity == Vector2.ZERO:
+				velocity.x /= 2
+				if abs(velocity.x) < 0.1:
+					velocity.x = 0
+			
+			if Input.is_action_pressed("move_up"):
+				velocity.y -= jump_speed_cef * base_speed
+				state = PlayerState.IN_AIR
+			
+		elif state == PlayerState.IN_AIR:
+			# Note: here we want to modify the existing velocity to keep momentum
+			if Input.is_action_pressed("move_right"):
+				velocity.x += air_speed_cef * base_speed
+			if Input.is_action_pressed("move_left"):
+				velocity.x -= air_speed_cef * base_speed
 		
-		if Input.is_action_pressed("move_up"):
-			velocity.y -= jump_speed_cef * base_speed
-			state = PlayerState.IN_AIR
-		
-	elif state == PlayerState.IN_AIR:
-		# Note: here we want to modify the existing velocity to keep momentum
-		if Input.is_action_pressed("move_right"):
-			velocity.x += air_speed_cef * base_speed
-		if Input.is_action_pressed("move_left"):
-			velocity.x -= air_speed_cef * base_speed
+		#if Input.is_anything_pressed():
+			#print_debug(name, " ", is_multiplayer_authority())
+		velocity = velocity.clamp(Vector2(-400,-800), Vector2(400, 800))
 	
-	velocity = velocity.clamp(Vector2(-400,-800), Vector2(400, 800))
-	
-	var collision_info: KinematicCollision2D = move_and_collide(velocity * delta)
-	if collision_info:
-		#print_debug(collision_info.get_normal())
-		if collision_info.get_normal().normalized() == Vector2.UP:
-			state = PlayerState.ON_GROUND
-			velocity.y = 0
+		var collision_info: KinematicCollision2D = move_and_collide(velocity * delta)
+		if collision_info:
+			#print_debug(collision_info.get_normal())
+			if collision_info.get_normal().normalized() == Vector2.UP:
+				state = PlayerState.ON_GROUND
+				velocity.y = 0
+			else:
+				velocity = velocity.bounce(collision_info.get_normal())
 		else:
-			velocity = velocity.bounce(collision_info.get_normal())
-	else:
-		velocity.y -= Global.GRAVITY * base_speed * delta;
-	#print_debug(velocity, state)
-	update_position.emit(position, velocity)
+			velocity.y -= Global.GRAVITY * base_speed * delta;
+		#print_debug(velocity, state)
+		update_position.emit(position, velocity)
 	
 	if velocity.length() > 0:
 		$AnimatedSprite2D.play()
